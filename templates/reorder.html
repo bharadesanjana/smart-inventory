@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <title>Reorder Suggestions</title>
+</head>
+<body>
+    <h1>Reorder Suggestions</h1>
+
+    <a href="/">← Back to Dashboard</a>
+    <br><br>
+
+    {% if data|length == 0 %}
+        <p>No products need reorder based on current data.</p>
+    {% else %}
+    <table border="1" cellpadding="4">
+        <tr>
+            <th>Product</th>
+            <th>SKU</th>
+            <th>Current Stock</th>
+            <th>Avg Daily Sales</th>
+            <th>Reorder Point</th>
+            <th>Suggested Qty</th>
+        </tr>
+        {% for row in data %}
+        <tr>
+            <td>{{ row.product.name }}</td>
+            <td>{{ row.product.sku }}</td>
+            <td>{{ row.product.current_stock }}</td>
+            <td>{{ row.avg }}</td>
+            <td>{{ row.reorder_point }}</td>
+            <td>{{ row.suggest_qty }}</td>
+        </tr>
+        {% endfor %}
+    </table>
+    {% endif %}
+</body>
+</html>

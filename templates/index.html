@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <title>Smart Inventory - Dashboard</title>
+</head>
+<body>
+    <h1>Smart Inventory Analyzer</h1>
+
+    <h2>Add Product</h2>
+    <form action="/add-product" method="post">
+        <label>
+            SKU:
+            <input type="text" name="sku" required>
+        </label>
+        <br>
+        <label>
+            Name:
+            <input type="text" name="name" required>
+        </label>
+        <br>
+        <label>
+            Current Stock:
+            <input type="number" name="current_stock" value="0">
+        </label>
+        <br>
+        <button type="submit">Add Product</button>
+    </form>
+
+    <h2>Upload Sales CSV</h2>
+    <p>Required columns: <code>sku, date, qty, price</code></p>
+    <form action="/upload-sales" method="post" enctype="multipart/form-data">
+        <input type="file" name="csv" accept=".csv" required>
+        <button type="submit">Upload</button>
+    </form>
+
+    <h2>Products</h2>
+    <table border="1" cellpadding="4">
+        <tr>
+            <th>SKU</th>
+            <th>Name</th>
+            <th>Current Stock</th>
+        </tr>
+        {% for p in products %}
+        <tr>
+            <td>{{ p.sku }}</td>
+            <td>{{ p.name }}</td>
+            <td>{{ p.current_stock }}</td>
+        </tr>
+        {% endfor %}
+    </table>
+
+    <br>
+    <a href="/reorder">View Reorder Suggestions</a>
+</body>
+</html>
