@@ -184,3 +184,8 @@ def reorder_page(request: Request, db: Session = Depends(get_db)):
 @app.on_event("startup")
 def startup():
     init_db()
+
+
+if __name__ == "__main__":
+    import uvicorn
+    uvicorn.run(app, host="0.0.0.0", port=8000)
